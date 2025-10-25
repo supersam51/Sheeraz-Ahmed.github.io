@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheeraz Ahmed | Experience</title>
+    
+<style>
+    /* --- Global Styles --- */
+    :root {
+        --primary-color: #1abc9c;
+        --primary-dark: #16a085;
+        --dark-text: #2c3e50;
+        --light-text: #555;
+        --bg-light: #f4f7f6;
+        --bg-white: #ffffff;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.7;
+        background-color: var(--bg-light);
+        color: var(--light-text);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1100px;
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+        color: var(--dark-text);
+        font-weight: 600;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+        margin-top: 10px;
+        margin-bottom: 25px;
+    }
+    
+    h3 {
+        font-size: 1.3rem;
+        color: var(--primary-dark);
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        margin-bottom: 1.2rem;
+        font-size: 1.1rem;
+    }
+
+    a {
+        color: var(--primary-dark);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+    
+    /* --- Card Layout for Content --- */
+    .content-card {
+        background-color: var(--bg-white);
+        margin: 30px 0;
+        padding: 25px 35px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* --- Header & Navigation --- */
+    header {
+        background-color: var(--bg-white);
+        padding: 20px 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        border-bottom: 3px solid var(--primary-color);
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    header .logo p {
+        font-size: 1.1rem;
+        color: var(--light-text);
+        margin: 0;
+    }
+
+    header nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    header nav li {
+        margin: 5px 0 5px 15px;
+    }
+
+    header nav a {
+        text-decoration: none;
+        color: var(--light-text);
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 8px 12px;
+        border-radius: 5px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    header nav a:hover {
+        background-color: var(--primary-color);
+        color: var(--bg-white);
+        text-decoration: none;
+    }
+
+    header nav a.active {
+        background-color: var(--primary-color);
+        color: var(--bg-white);
+    }
+    
+    /* --- Main Content --- */
+    main {
+        flex-grow: 1;
+        padding-bottom: 40px;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: var(--bg-white);
+        text-decoration: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: background-color 0.3s;
+        margin-top: 10px;
+    }
+
+    .cta-button:hover {
+        background-color: var(--primary-dark);
+        text-decoration: none;
+        color: var(--bg-white);
+    }
+    
+    /* --- Page-Specific Styles --- */
+
+    /* Research Page */
+    .publication-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .publication-list li {
+        margin-bottom: 25px;
+        padding-left: 20px;
+        border-left: 3px solid var(--primary-color);
+    }
+    .publication-list p {
+        margin: 0;
+        font-size: 1.05rem;
+    }
+    .publication-list .title {
+        font-weight: 600;
+        color: var(--dark-text);
+        font-size: 1.1rem;
+    }
+    .publication-list .journal {
+        font-style: italic;
+        color: var(--light-text);
+    }
+    .publication-list .authors {
+        font-size: 0.95rem;
+        color: #777;
+    }
+    
+    /* Experience & Education Page */
+    .entry {
+        margin-bottom: 25px;
+    }
+    .entry h3 {
+        margin: 0;
+    }
+    .entry .sub-heading {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--dark-text);
+        margin: 0 0 5px 0;
+    }
+    .entry .date {
+        font-style: italic;
+        color: var(--light-text);
+        font-size: 0.95rem;
+    }
+    .entry ul {
+        list-style-type: disc;
+        padding-left: 20px;
+        margin-top: 10px;
+    }
+    
+    /* Skills Page */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+    .skill-category ul {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .skill-category li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 10px;
+        font-size: 1.05rem;
+    }
+    .skill-category li::before {
+        content: '›';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--primary-color);
+        font-weight: bold;
+        font-size: 1.4rem;
+        line-height: 1.1rem;
+    }
+    
+    /* Contact Page */
+    .contact-links {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .contact-links li {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+    .contact-links li strong {
+        color: var(--dark-text);
+        min-width: 90px;
+        display: inline-block;
+    }
+    
+    /* --- Footer --- */
+    footer {
+        background-color: var(--dark-text);
+        color: #ecf0f1;
+        text-align: center;
+        padding: 30px 0;
+        width: 100%;
+        margin-top: auto;
+    }
+
+    footer .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    footer p {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    footer .social-links a {
+        color: var(--bg-white);
+        text-decoration: none;
+        margin: 5px 0 5px 15px;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    footer .social-links a:hover {
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+    
+    /* --- Responsive Design --- */
+    @media (max-width: 820px) {
+        header .container {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        header nav ul {
+            flex-direction: column;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        header nav li {
+            margin: 5px 0;
+            width: 100%;
+        }
+        
+        header nav a {
+            display: block;
+            text-align: left;
+        }
+        
+        footer .container {
+            flex-direction: column;
+        }
+        
+        footer .social-links {
+            margin-top: 15px;
+        }
+        
+        footer .social-links a {
+            margin: 0 10px;
+        }
+    }
+</style>
+
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sheeraz Ahmed</h1>
+                <p>Electrical Engineer | Researcher | Educator</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="">Home</a></li><li><a href="research.html" class="">Research</a></li><li><a href="experience.html" class="active">Experience</a></li><li><a href="education.html" class="">Education & Awards</a></li><li><a href="skills.html" class="">Skills</a></li><li><a href="contact.html" class="">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    
+    <main class="container">
+        
+<section id="experience" class="content-card">
+    <h2>Professional Experience</h2>
+    
+    <div class="entry">
+        <h3>Junior Elementary School Teacher (JEST BPS-14)</h3>
+        <p class="sub-heading">Department of Education, Government of Sindh, Pakistan</p>
+        <p class="date">August 2022 – Present</p>
+        <ul>
+            <li>Teaching subjects focused on STEM education and practical applications.</li>
+            <li>Tracking student performance and provide feedback to improve learning outcomes.</li>
+            <li>Collaboration with colleagues to integrate modern teaching tools into the curriculum.</li>
+        </ul>
+    </div>
+    
+    <div class="entry">
+        <h3>Junior Officer Programs and Planning</h3>
+        <p class="sub-heading">Sindh Education Foundation, Shikarpur, Pakistan</p>
+        <p class="date">April 2018 – August 2022</p>
+        <ul>
+            <li>Conducted field assessments to evaluate program effectiveness and identify areas for improvement.</li>
+            <li>Streamlined data collection and reporting processes using advanced analytical tools.</li>
+            <li>Assisted in developing field observation tools to enhance program monitoring and evaluation.</li>
+        </ul>
+    </div>
+    
+    <div class="entry">
+        <h3>Internship</h3>
+        <p class="sub-heading">Jamshoro Thermal Power Plant GENCO-I</p>
+        <p class="date">2016 (1 Month)</p>
+        <ul>
+            <li>Gained hands-on experience with generator operations and protection schemes in a large-scale thermal power plant.</li>
+        </ul>
+    </div>
+</section>
+
+    </main>
+    
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sheeraz Ahmed. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/sheeraz13" target="_blank">LinkedIn</a>
+                <a href="https://orcid.org/0009-0004-1675-3004" target="_blank">ORCID</a>
+                <a href="mailto:Engr.Sheeraz.Ahmed.Memon@Gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

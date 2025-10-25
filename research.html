@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheeraz Ahmed | Research</title>
+    
+<style>
+    /* --- Global Styles --- */
+    :root {
+        --primary-color: #1abc9c;
+        --primary-dark: #16a085;
+        --dark-text: #2c3e50;
+        --light-text: #555;
+        --bg-light: #f4f7f6;
+        --bg-white: #ffffff;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.7;
+        background-color: var(--bg-light);
+        color: var(--light-text);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1100px;
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+        color: var(--dark-text);
+        font-weight: 600;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+        margin-top: 10px;
+        margin-bottom: 25px;
+    }
+    
+    h3 {
+        font-size: 1.3rem;
+        color: var(--primary-dark);
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        margin-bottom: 1.2rem;
+        font-size: 1.1rem;
+    }
+
+    a {
+        color: var(--primary-dark);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+    
+    /* --- Card Layout for Content --- */
+    .content-card {
+        background-color: var(--bg-white);
+        margin: 30px 0;
+        padding: 25px 35px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* --- Header & Navigation --- */
+    header {
+        background-color: var(--bg-white);
+        padding: 20px 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        border-bottom: 3px solid var(--primary-color);
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    header .logo p {
+        font-size: 1.1rem;
+        color: var(--light-text);
+        margin: 0;
+    }
+
+    header nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    header nav li {
+        margin: 5px 0 5px 15px;
+    }
+
+    header nav a {
+        text-decoration: none;
+        color: var(--light-text);
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 8px 12px;
+        border-radius: 5px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    header nav a:hover {
+        background-color: var(--primary-color);
+        color: var(--bg-white);
+        text-decoration: none;
+    }
+
+    header nav a.active {
+        background-color: var(--primary-color);
+        color: var(--bg-white);
+    }
+    
+    /* --- Main Content --- */
+    main {
+        flex-grow: 1;
+        padding-bottom: 40px;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: var(--bg-white);
+        text-decoration: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: background-color 0.3s;
+        margin-top: 10px;
+    }
+
+    .cta-button:hover {
+        background-color: var(--primary-dark);
+        text-decoration: none;
+        color: var(--bg-white);
+    }
+    
+    /* --- Page-Specific Styles --- */
+
+    /* Research Page */
+    .publication-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .publication-list li {
+        margin-bottom: 25px;
+        padding-left: 20px;
+        border-left: 3px solid var(--primary-color);
+    }
+    .publication-list p {
+        margin: 0;
+        font-size: 1.05rem;
+    }
+    .publication-list .title {
+        font-weight: 600;
+        color: var(--dark-text);
+        font-size: 1.1rem;
+    }
+    .publication-list .journal {
+        font-style: italic;
+        color: var(--light-text);
+    }
+    .publication-list .authors {
+        font-size: 0.95rem;
+        color: #777;
+    }
+    
+    /* Experience & Education Page */
+    .entry {
+        margin-bottom: 25px;
+    }
+    .entry h3 {
+        margin: 0;
+    }
+    .entry .sub-heading {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--dark-text);
+        margin: 0 0 5px 0;
+    }
+    .entry .date {
+        font-style: italic;
+        color: var(--light-text);
+        font-size: 0.95rem;
+    }
+    .entry ul {
+        list-style-type: disc;
+        padding-left: 20px;
+        margin-top: 10px;
+    }
+    
+    /* Skills Page */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+    .skill-category ul {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .skill-category li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 10px;
+        font-size: 1.05rem;
+    }
+    .skill-category li::before {
+        content: '›';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--primary-color);
+        font-weight: bold;
+        font-size: 1.4rem;
+        line-height: 1.1rem;
+    }
+    
+    /* Contact Page */
+    .contact-links {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .contact-links li {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+    .contact-links li strong {
+        color: var(--dark-text);
+        min-width: 90px;
+        display: inline-block;
+    }
+    
+    /* --- Footer --- */
+    footer {
+        background-color: var(--dark-text);
+        color: #ecf0f1;
+        text-align: center;
+        padding: 30px 0;
+        width: 100%;
+        margin-top: auto;
+    }
+
+    footer .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    footer p {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    footer .social-links a {
+        color: var(--bg-white);
+        text-decoration: none;
+        margin: 5px 0 5px 15px;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    footer .social-links a:hover {
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+    
+    /* --- Responsive Design --- */
+    @media (max-width: 820px) {
+        header .container {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        header nav ul {
+            flex-direction: column;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        header nav li {
+            margin: 5px 0;
+            width: 100%;
+        }
+        
+        header nav a {
+            display: block;
+            text-align: left;
+        }
+        
+        footer .container {
+            flex-direction: column;
+        }
+        
+        footer .social-links {
+            margin-top: 15px;
+        }
+        
+        footer .social-links a {
+            margin: 0 10px;
+        }
+    }
+</style>
+
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sheeraz Ahmed</h1>
+                <p>Electrical Engineer | Researcher | Educator</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="">Home</a></li><li><a href="research.html" class="active">Research</a></li><li><a href="experience.html" class="">Experience</a></li><li><a href="education.html" class="">Education & Awards</a></li><li><a href="skills.html" class="">Skills</a></li><li><a href="contact.html" class="">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    
+    <main class="container">
+        
+<section id="research" class="content-card">
+    <h2>Research & Publications</h2>
+    
+    <h3>Research Interests</h3>
+    <ul>
+        <li>Electric Machine Design & Optimization</li>
+        <li>Brushless Wound Rotor Synchronous Machines</li>
+        <li>Hybrid & Vernier Machine Topologies</li>
+        <li>Finite Element Analysis (FEA)</li>
+        <li>Power Systems & Drives</li>
+        <li>AI in Electrical Engineering</li>
+        <li>Electric Vehicle Technologies</li>
+    </ul>
+
+    <h3>Master's Thesis</h3>
+    <div class="entry">
+        <p class="sub-heading">Hybrid Brushless Wound Rotor Synchronous Machine using Concentrated Winding</p>
+        <p>Leveraged ANSYS Maxwell and MATLAB/Simulink for the design, finite element analysis, and performance validation of a hybrid brushless synchronous machine topology.</p>
+    </div>
+
+    <h3>Presentations</h3>
+    <div class="entry">
+        <p class="sub-heading">2nd Prize, Postgraduate Category</p>
+        <p>Presented abstract on: "Hybrid Wound Rotor Synchronous Machine Employing Concentrated Winding" at the IEEE Student Conference on Engineering, Science and Technology (SCONEST) 2022, Sukkur IBA University.</p>
+    </div>
+
+    <h3>Selected Publications</h3>
+    <ul class="publication-list">
+        <li>
+            <p class="title">Brushless Wound Rotor Synchronous Machine Topology Using Concentrated Winding for Dual Speed Applications</p>
+            <p class="authors">Authors: Sheeraz Ahmed, Mudassir Raza Siddiqi, Qasim Ali, Tanveer Yazdan, Asif Hussain, Jin Hur</p>
+            <p class="journal">IEEE Access, Vol. 11, pp. 119560-119567 (Q1 Journal, Impact Factor: 3.4)</p>
+            <p class="date">Published: 26 October 2023</p>
+        </li>
+        <li>
+            <p class="title">Hybrid Brushless Wound Rotor Synchronous Machine with Dual Mode Operation for Washing Machine Applications</p>
+            <p class="authors">Authors: Sheeraz Ahmed, Qasim Ali, Ghulam Jawad Sirewal, Kapeel Kumar, Gilsu Choi</p>
+            <p class="journal">Machines - MDPI, Vol. 13(5), pp. 342 (Q2 Journal, Impact Factor: 2.1)</p>
+            <p class="date">Published: 22 April 2025</p>
+        </li>
+        <li>
+            <p class="title">Design and Optimization of Brushless Hybrid Wound Rotor Vernier Motor for Variable Speed Applications</p>
+            <p class="authors">Authors: Kapeel Kumar, Qasim Ali, Sheeraz Ahmed, Muhammad Ilyas, Hanlin Zhan, Mudassir Raza Siddiqi</p>
+            <p class="journal">IEEE Access (Q1 Journal, Impact Factor: 3.4)</p>
+            <p class="date">Published: 13 June 2025</p>
+        </li>
+        <li>
+            <p class="title">Performance Improvement of Brushless Wound Rotor Vernier Motor for Washing Machine Applications</p>
+            <p class="authors">Authors: Kapeel Kumar, Qasim Ali, Sheeraz Ahmed, Muhammad Humza, Abdul Aziz Memon, Mudassir Raza Siddiqi</p>
+            <p class="journal">IEEE Access, Vol. 13, pp. 44739-44749 (Q1 Journal, Impact Factor: 3.4)</p>
+            <p class="date">Published: 6 March 2025</p>
+        </li>
+        <li>
+            <p class="title">Comparative Study of Hybrid IPM and SPM Brushless Wound Rotor Vernier Machine for Variable Speed Applications</p>
+            <p class="authors">Authors: Kapeel Kumar, Qasim Ali, Mohammad R. Altimania, Sheeraz Ahmed, Hafiz Mudassir Munir</p>
+            <p class="journal">Conference: ELMA, Bulgaria</p>
+            <p class="date">Published: 22 July 2025</p>
+        </li>
+        <li>
+            <p class="title">Next-Level System Design: Advanced and High-Performance System Architectures for the Future of Electric Vehicles</p>
+            <p class="authors">Authors: Sheeraz Ahmed, Muhammad Atif Imtiaz, Basit Ahmad, Jamil Ahmed, Aftab Ahmed Soomro, et al.</p>
+            <p class="journal">Spectrum of Engineering Sciences (SES), Vol. 3, No. 5</p>
+            <p class="date">Published: 13 May 2025</p>
+        </li>
+        <li>
+            <p class="title">The Impact of Artificial Intelligence on Electrical Engineering: A Review of Current Applications and Future Prospects</p>
+            <p class="authors">Authors: Saad Khan Baloch, Tauseef Abbas, Shabab Hussain, Sheeraz Ahmed</p>
+            <p class="journal">THE ASIAN BULLETIN OF BIG DATA MANAGMENT Vol. 5. Issue 3 (2025)</p>
+            <p class="date">Published: 22 August 2025</p>
+        </li>
+        <!-- Add other publications as needed -->
+    </ul>
+</section>
+
+    </main>
+    
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sheeraz Ahmed. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/sheeraz13" target="_blank">LinkedIn</a>
+                <a href="https://orcid.org/0009-0004-1675-3004" target="_blank">ORCID</a>
+                <a href="mailto:Engr.Sheeraz.Ahmed.Memon@Gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
